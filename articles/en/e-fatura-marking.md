@@ -1,6 +1,6 @@
 # How and why to categorise expenses
 
-## What it’s for
+## What it is and why it matters
 
 Different categories of expenses qualify for tax deductions.
 

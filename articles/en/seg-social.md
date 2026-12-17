@@ -39,7 +39,7 @@ Open question: Does this relief apply only the first time you register as a sole
 
 - Minimum — €20 a month
 - Maximum tax base — 12 × IAS
-  - IAS in 2026 = €537.13. `12 * 537,13 = 6445,56` is the maximum tax base. If your calculation comes to more, only this amount counts.
+  - IAS in 2026 = €537.13. `12 * 537.13 = 6,445.56` is the maximum tax base. If your calculation comes to more, only this amount counts.
 
 [Original source](https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575) — `Artigo 163.º`
 

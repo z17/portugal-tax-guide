@@ -7,7 +7,7 @@ Original source: [Artigo 30.º](https://info.portaldasfinancas.gov.pt/pt/informa
 ### When you need to file
 - You’re a TI/ENI under the standard VAT regime.
 - You’re not covered by the Article 53 exemption (Isenção Artº 53).
-- You provided B2B services or supplied goods within the EU during the period. You can skip empty statements.
+- You made B2B supplies of goods or services within the EU during the period. You can skip empty statements.
   - In practice, you need this if you provide services and use `Artigo 6.º n.º 6` as the VAT regime on your invoices.
 
 ### Filing deadlines

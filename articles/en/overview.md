@@ -5,7 +5,7 @@ Broadly speaking, tax on income consists of:
 - Social security contributions (Segurança Social)
 - VAT (IVA) — often irrelevant if you provide services, but it depends on who your clients are.
 
-There may be other taxes, but this covers typical cases like employment, self-employment, investments and the like.
+There may be other taxes, but this covers typical cases like employment, providing services as a self-employed person, investments and the like.
 
 ### How to estimate your tax burden
 
@@ -22,4 +22,4 @@ A standard tax on income. Rates are usually progressive, with exceptions like NH
 A fixed rate, with minimum and maximum amounts. If you’re an employee, you pay part and your employer pays the rest.
 
 ### VAT (IVA)
-Doesn’t apply to employment. There are many exceptions where you don’t charge VAT on services.
+Doesn’t apply to employment. If you provide services, there are plenty of exceptions where you don’t charge VAT.

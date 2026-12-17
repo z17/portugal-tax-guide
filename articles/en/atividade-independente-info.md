@@ -3,7 +3,7 @@ Sole trader, self-employed, `Trabalhador (Atividade) Independente` and `Empresá
 - Trabalhador (or Atividade) Independente (TI) — a self-employed person who provides services personally
 - Empresário em nome individual (ENI) — a sole trader who provides services or sells goods
 
-Reporting is almost identical, but taxes differ. From here on, we’ll only cover TI. A typical case is working in IT for a company outside Portugal under a service contract. You need TI.
+Reporting is almost identical, but taxes differ. From here on, we’ll only cover TI. Say you work in IT for a company outside Portugal and have a service contract with them. That’s the typical case, and you’ll need TI.
 
 When you register as self-employed, you need to choose how to account for income:
 - Simplified accounting (Regime Simplificado) — annual income below €200k for the last 2 years and below €250k in the last year
@@ -22,7 +22,7 @@ Under this regime, you pay income tax on only part of your income. The rest coun
 
 Source: [Artigo 31.º](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs31.aspx)
 
-So in the best case, you pay income tax (IRS) on 75% of your income. Excluding the remaining 25% is the best case. You get 10% by default and need business expenses to cover another 15%. Read more [here](e-fatura-marking.md).
+So, in the best case, you pay income tax (IRS) on 75% of your income. Why “in the best case”? Of the remaining 25%, only 10% of your income counts as expenses by default. You need business expenses to cover the other 15%. Read more [here](e-fatura-marking.md).
 
 ## Tax relief for newcomers
 When you register as self-employed, you get IRS relief for the first two years if you have no income in categories `A` or `H` (in practice, B2B services fall under B).
