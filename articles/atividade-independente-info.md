@@ -1,4 +1,4 @@
-## Trabalhador (Atividade) Independente
+# Trabalhador (Atividade) Independente
 ИП или самозанятость или `Trabalhador (Atividade) Independente` или `Empresário em nome individual` — эти все слова примерно об одном
 - Trabalhador (или Atividade) Independente (TI) — самозанятый, оказывает услуги сам
 - Empresário em nome individual (ENI) — индивидуальный предприниматель, услуги или продажи товаров 

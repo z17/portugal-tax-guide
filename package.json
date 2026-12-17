@@ -1,0 +1,13 @@
+{
+  "name": "portugal-tax-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node dev.js"
+  },
+  "dependencies": {
+    "marked": "16.4.2",
+    "vite": "7.3.8"
+  }
+}

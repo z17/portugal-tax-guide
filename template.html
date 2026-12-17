@@ -3,31 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portugal Tax Guide</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="{{base}}styles.css">
 
-    <link rel="icon" type="image/png" href="icon.png" />
-    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="icon" type="image/png" href="{{base}}icon.png" />
+    <link rel="apple-touch-icon" href="{{base}}icon.png" />
 
 </head>
 <body>
     <header>
         <nav>
-            <div class="logo"><a class="logo-link" href="?" >
-                <img alt="" class="header-logo" src="icon.png">
+            <div class="logo"><a class="logo-link" href="{{base}}" >
+                <img alt="" class="header-logo" src="{{base}}icon.png">
                 <div>Portugal Tax Guide</div>
             </a>
             </div>
             <ul class="nav-menu">
-                <li><a href="?">Главная</a></li>
+                <li><a href="{{base}}">Главная</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
         <div class="container">
-            <article id="article-content"></article>
+            <article id="article-content">{{content}}</article>
         </div>
     </main>
 
@@ -39,7 +38,7 @@
         </div>
     </footer>
 
-    <script src="article.js"></script>
+
 </body>
 </html>
 
