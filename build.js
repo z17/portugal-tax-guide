@@ -1,3 +1,4 @@
+import { posix } from 'node:path';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { marked } from 'marked';
 
@@ -10,33 +11,46 @@ export function build(dev = false) {
     const base = dev ? '/' : new URL(site).pathname;
     const dir = dev ? '.preview' : 'dist';
     const template = read('template.html');
-    const pages = readdirSync('articles').filter(name => name.endsWith('.md'))
-        .map(name => name.slice(0, -3));
-    if (!pages.includes('home')) throw new Error('Missing articles/home.md');
-    const routes = new Map(pages.map(page => {
-        if (!/^[a-z0-9_-]+$/.test(page)) throw new Error('Invalid slug: ' + page);
-        return [page, page === 'home' ? '' : page + '/'];
-    }));
+    const routes = new Map();
+    for (const lang of ['ru', 'en']) {
+        for (const file of readdirSync('articles/' + lang)) {
+            if (!file.endsWith('.md')) continue;
+            const slug = file.slice(0, -3);
+            if (!/^[a-z0-9_-]+$/.test(slug)) throw new Error('Invalid slug: ' + slug);
+            const prefix = lang === 'en' ? 'en/' : '';
+            routes.set(lang + '/' + file, prefix + (slug === 'home' ? '' : slug + '/'));
+        }
+        if (!routes.has(lang + '/home.md')) throw new Error('Missing articles/' + lang + '/home.md');
+    }
     const output = new Map();
     for (const [page, route] of routes) {
-        const source = read('articles/' + page + '.md').trim();
+        const [lang, file] = page.split('/');
+        const english = lang === 'en';
+        const source = read('articles/' + page).trim();
         const heading = source.match(/^(#+)\s+(.+)$/m);
         if (!heading) throw new Error('Missing title: ' + page);
         const content = marked.parse(source, {
             walkTokens(token) {
-                if (token.type === 'link' && token.href.startsWith('?page=')) {
-                    const slug = token.href.slice(6);
-                    if (!routes.has(slug)) throw new Error(page + ': unknown page ' + slug);
-                    token.href = base + routes.get(slug);
+                if (token.type === 'link' && token.href.endsWith('.md') && !token.href.includes(':') && !token.href.startsWith('/')) {
+                    const target = posix.join(lang, token.href);
+                    if (!routes.has(target)) throw new Error(page + ': unknown article ' + token.href);
+                    token.href = base + routes.get(target);
                 }
                 if (token.type === 'image' && token.href.startsWith('img/')) token.href = base + token.href;
             }
         });
-        const title = route ? heading[2].trim() + ' — Portugal Tax Guide' : 'Налоги в Португалии — Portugal Tax Guide';
+        const title = page === 'ru/home.md' ? 'Налоги в Португалии' : heading[2].trim();
         const data = {
-            base, title: escape(title),
-            content
+            base, content,
+            title: escape(page === 'en/home.md' ? title : title + ' - Portugal Tax Guide'),
+            lang,
+            home: english ? base + 'en/' : base,
+            homeLabel: english ? 'Home' : 'Главная',
+            ru: english ? `<a href="${base}${routes.get('ru/' + file) ?? ''}" hreflang="ru" lang="ru">RU</a>` : '<span aria-current="true">RU</span>',
+            en: '<button type="button" disabled title="Перевод статьи пока недоступен">EN</button>'
         };
+        if (routes.has('en/' + file)) data.en = `<a href="${base}${routes.get('en/' + file)}" hreflang="en" lang="en">EN</a>`;
+        if (english) data.en = '<span aria-current="true">EN</span>';
         output.set(route, template.replace(/{{(\w+)}}/g, (_, key) => data[key]));
     }
 

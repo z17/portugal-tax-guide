@@ -5,7 +5,7 @@ Portugal tax guide
 
 ## How to add or change article
 
-Create or edit a Markdown file in `articles/`, then run locally:
+Create or edit a Markdown file in `articles/ru/` or `articles/en/`, then run locally:
 
 ```sh
 npm install

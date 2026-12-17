@@ -1,9 +1,29 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="{{lang}}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{title}}</title>
+    <script>
+        const languageKey = '{{base}}language';
+        if (location.pathname === '{{base}}') {
+            let language = navigator.language;
+            try {
+                language = localStorage.getItem(languageKey) || language;
+            } catch {
+                if (document.referrer.startsWith(location.origin + '{{base}}')) language = 'ru';
+            }
+            if (!/^ru(-|$)/i.test(language)) {
+                location.replace('{{base}}en/' + location.search + location.hash);
+            }
+        }
+        document.addEventListener('click', event => {
+            const link = event.target.closest('.languages a');
+            if (link) {
+                try { localStorage.setItem(languageKey, link.hreflang); } catch {}
+            }
+        });
+    </script>
     <link rel="stylesheet" href="{{base}}styles.css">
 
     <link rel="icon" type="image/png" href="{{base}}icon.png" />
@@ -13,13 +33,18 @@
 <body>
     <header>
         <nav>
-            <div class="logo"><a class="logo-link" href="{{base}}" >
+            <div class="logo"><a class="logo-link" href="{{home}}" >
                 <img alt="" class="header-logo" src="{{base}}icon.png">
                 <div>Portugal Tax Guide</div>
             </a>
             </div>
             <ul class="nav-menu">
-                <li><a href="{{base}}">Главная</a></li>
+                <li><a href="{{home}}">{{homeLabel}}</a></li>
+                <li class="languages">
+                    {{ru}}
+                    <span aria-hidden="true">/</span>
+                    {{en}}
+                </li>
             </ul>
         </nav>
     </header>
