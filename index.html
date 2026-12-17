@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portugal Tax Guide</title>
+    <script>
+        let language = navigator.language;
+        try {
+            language = localStorage.getItem('{{base}}language') || language;
+        } catch {}
+        const home = /^ru(-|$)/i.test(language) ? 'ru/' : 'en/';
+        location.replace(home + location.search + location.hash);
+    </script>
+</head>
+<body>
+    <a href="ru/" lang="ru">Русский</a> / <a href="en/">English</a>
+</body>
+</html>

@@ -6,17 +6,6 @@
     <title>{{title}}</title>
     <script>
         const languageKey = '{{base}}language';
-        if (location.pathname === '{{base}}') {
-            let language = navigator.language;
-            try {
-                language = localStorage.getItem(languageKey) || language;
-            } catch {
-                if (document.referrer.startsWith(location.origin + '{{base}}')) language = 'ru';
-            }
-            if (!/^ru(-|$)/i.test(language)) {
-                location.replace('{{base}}en/' + location.search + location.hash);
-            }
-        }
         document.addEventListener('click', event => {
             const link = event.target.closest('.languages a');
             if (link) {
